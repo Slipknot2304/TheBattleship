@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:vm="clr-namespace:TheBattleship.ViewModels"
+            x:Class="TheBattleship.Views.LobbyPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Button
+                x:Name="Battle"
+                Text="Battle"
+                FontSize="30"
+                FontAttributes="Bold"
+                SemanticProperties.Hint="Player vs IA"
+                Command="{Binding BattleCommand}"
+                HorizontalOptions="Center"
+                VerticalOptions="Fill"
+                Margin="0,0,0,0"/>
+
+            <Button
+                x:Name="Versus"
+                Text="Versus"
+                FontSize="30"
+                FontAttributes="Bold"
+                SemanticProperties.Hint="Player vs Player"
+                Command="{Binding VersusCommand}"
+                HorizontalOptions="Center"
+                VerticalOptions="Fill"
+                Margin="0,0,0,0"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

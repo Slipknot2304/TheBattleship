@@ -8,9 +8,9 @@ namespace TheBattleship.ViewModels
     public partial class LoginViewModel : ContentPage, INotifyPropertyChanged
     {
         // Properties for binding
-        public ICommand LoginCommand { get; }
 
         public event PropertyChangedEventHandler PropertyChanged;
+
         public string _nombreUsuario;
         public string NombreUsuario
         {
@@ -21,6 +21,7 @@ namespace TheBattleship.ViewModels
                 OnPropertyChanged();
             }
         }
+
         public string _password;
         public string Password
         {
@@ -37,6 +38,7 @@ namespace TheBattleship.ViewModels
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
 
+        public ICommand LoginCommand { get; }
         // Constructor
         public LoginViewModel()
         {
@@ -47,7 +49,6 @@ namespace TheBattleship.ViewModels
         private async Task OnLogin()
         {
             
-
             if (string.IsNullOrEmpty(NombreUsuario) || string.IsNullOrEmpty(Password))
             {
                 await Application.Current.MainPage.DisplayAlert("Login Failed", "Please enter a username and password.", "OK");
@@ -56,8 +57,8 @@ namespace TheBattleship.ViewModels
             
             if (NombreUsuario == "Slipknot2304" || NombreUsuario == "Fulanito1234") 
             {
-                await Application.Current.MainPage.DisplayAlert("Login Successful", $"Welcome, {NombreUsuario}!", "OK");
-                //await Shell.Current.GoToAsync("//MainPage");
+                
+                await Shell.Current.GoToAsync("//LobbyPage");
             }
             else
             {

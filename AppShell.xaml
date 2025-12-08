@@ -17,4 +17,9 @@
         ContentTemplate="{DataTemplate vm:LoginPage}"
         Route="LoginPage" />
 
+    <ShellContent
+        Title="Lobby"
+        ContentTemplate="{DataTemplate vm:LobbyPage}"
+        Route="LobbyPage" />
+
 </Shell>
